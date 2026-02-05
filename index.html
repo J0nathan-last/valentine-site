@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    >
+    <title>💘 One Question Remains…</title>
+
+    <!-- Google Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Gelatio:wght@400;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: "Gelatio", serif;
+            background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* LOADING */
+        #loading {
+            position: fixed;
+            inset: 0;
+            background: #ffd6e8;
+            color: #080808;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* CARD */
+        .card {
+            background: #fff;
+            width: 100%;
+            max-width: 420px;
+            padding: 24px;
+            border-radius: 22px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            display: none;
+        }
+
+        .emoji {
+            font-size: 56px;
+        }
+
+     h1 {
+    margin-bottom: 18px;   /* space below h1 */
+        }
+
+    h2 {
+    margin-top: 0;         /* keeps spacing clean */
+       }
+
+    p {
+    margin: 10px 0;
+      }
+
+
+        .buttons {
+            position: relative;
+            height: 120px;
+        }
+
+        button {
+            border: none;
+            border-radius: 30px;
+            padding: 14px 36px;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background: #ff4d88;
+            color: #fff;
+        }
+
+        #noBtn {
+            position: absolute;
+            background: #eee;
+        }
+
+        /* RESULT */
+        #result img {
+            width: 200px;
+            border-radius: 18px;
+            margin-top: 12px;
+            animation: pulse 1.6s infinite;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading">
+        I Am Trying To Stealing Your Heart… 😜
+    </div>
+
+    <!-- Question Card -->
+    <div class="card" id="card">
+        <div class="emoji">💖</div>
+
+        <h1>Warning: Saying Yes May Cause Butterflies!</h1>
+        <h2>Nadia, Will You Be My Valentine?</h2>
+
+        <div class="buttons">
+            <button id="yesBtn">Yes</button>
+            <button id="noBtn">N0</button>
+        </div>
+
+        <div class="note">“N0” Seems Shy 😈</div>
+    </div>
+
+    <!-- Result Card -->
+    <div class="card" id="result">
+        <div class="emoji">💘</div>
+
+        <h2>You’ve Been Hacked By Love!</h2>
+        <img src="00.jpeg" alt="Love Image">
+
+        <p>IT Guy Advantage: Creative Romance ❤</p>
+        <p>I’m Smiling Like Crazy 😍</p>
+    </div>
+
+    <!-- Audio -->
+    <audio
+       id="heartbeat"
+       src="heartbeat.mp3"
+       loop
+       playsinline
+       preload="auto">
+    </audio>
+
+
+    <!-- JavaScript -->
+    <script>
+        const loading = document.getElementById("loading");
+        const card = document.getElementById("card");
+        const result = document.getElementById("result");
+        const noBtn = document.getElementById("noBtn");
+        const heartbeat = document.getElementById("heartbeat");
+
+        setTimeout(() => {
+            loading.style.display = "none";
+            card.style.display = "block";
+        }, 2500);
+
+        function moveNo() {
+          const container = document.querySelector(".buttons");
+
+          const maxX = container.clientWidth - noBtn.offsetWidth;
+          const maxY = container.clientHeight - noBtn.offsetHeight;
+
+          noBtn.style.left = Math.random() * maxX + "px";
+          noBtn.style.top = Math.random() * maxY + "px";
+        }
+
+/* Desktop (mouse) */
+noBtn.addEventListener("mouseenter", moveNo);
+
+/* Mobile (touch) */
+noBtn.addEventListener("touchstart", moveNo);
+noBtn.addEventListener("click", moveNo);
+
+
+        document.getElementById("yesBtn").onclick = () => {
+            card.style.display = "none";
+            result.style.display = "block";
+            heartbeat.currentTime = 0;
+            heartbeat.play().catch(() => {
+               console.log("Audio blocked until user interaction");
+            });
+
+
+            for (let i = 0; i < 80; i++) {
+                const c = document.createElement("div");
+                c.className = "confetti";
+                c.style.left = Math.random() * 100 + "vw";
+                c.style.background = `hsl(${Math.random() * 360}, 80%, 60%)`;
+
+                document.body.appendChild(c);
+                setTimeout(() => c.remove(), 3000);
+            }
+        };
+    </script>
+
+</body>
+</html>
